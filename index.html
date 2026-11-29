@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="bn" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>UNITED FC</title><link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Oswald:wght@600&display=swap">
+<style>
+:root{--b:#155EEF;--y:#FACC15;--bg:#0B1220;--sf:#101318;--card:#171C26;--tx:#fff;--mut:#A6ADBB;--bd:#293244;--ok:#22C55E;--er:#EF4444;color-scheme:dark}
+:root[data-theme=light]{--bg:#F3F5F9;--sf:#fff;--card:#fff;--tx:#101318;--mut:#5B6475;--bd:#DDE2EC;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Hind Siliguri",system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+h1,h2,h3{font-family:Oswald,"Hind Siliguri",sans-serif;margin:0;font-weight:600}h2{font-size:21px;margin:16px 0 8px}
+header{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:var(--sf);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}header img{width:42px;height:42px;border-radius:9px}header b{flex:1;font:600 18px Oswald,sans-serif}
+main{max-width:760px;margin:0 auto;padding:6px 14px}.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.mut{color:var(--mut);font-size:13px}.num{font:600 28px Oswald,sans-serif;color:var(--y)}
+.btn{background:var(--b);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:600 14px "Hind Siliguri",sans-serif;cursor:pointer;min-height:44px;max-width:100%}.btn.g{background:transparent;border:1px solid var(--bd);color:var(--tx)}.btn.r{background:var(--er)}.btn:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}input,select,textarea{width:100%;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font:inherit;margin:4px 0 10px;min-height:44px}label{font-size:13px;color:var(--mut)}
+.av{width:56px;height:56px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font:600 19px Oswald,sans-serif;overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover}
+.tag{font-size:12px;border:1px solid var(--bd);border-radius:99px;padding:1px 9px;color:var(--mut)}.tag.on{color:var(--ok);border-color:var(--ok)}.tag.up{color:var(--y);border-color:var(--y)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.chip{padding:7px 13px;border-radius:99px;border:1px solid var(--bd);background:0;color:var(--tx);cursor:pointer;font:600 13px "Hind Siliguri",sans-serif;min-height:40px}.chip.on{background:var(--b);border-color:var(--b);color:#fff}
+.pc{text-align:center;cursor:pointer}.pc .av{margin:0 auto 6px}.sc{font:600 28px Oswald,sans-serif}.up-m{border-left:4px solid var(--y)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sf);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}nav button{flex:1;min-width:0;background:0;border:0;border-top:3px solid transparent;color:var(--mut);padding:8px 2px;font:600 11.5px "Hind Siliguri",sans-serif;min-height:56px;cursor:pointer}nav button svg{display:block;margin:0 auto 2px}nav button.on{color:var(--tx);border-top-color:var(--b);background:rgba(21,94,239,.16)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;z-index:20}.md{background:var(--sf);border:1px solid var(--bd);border-radius:16px 16px 0 0;width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:16px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:9px 16px;border-radius:10px;z-index:30;font-weight:600;max-width:90vw;text-align:center}.toast.e{background:var(--er)}
+.sk{height:64px;border-radius:12px;background:linear-gradient(90deg,var(--card),var(--bd),var(--card));background-size:200% 100%;animation:s 1.2s infinite;margin:10px 0}@keyframes s{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.sk{animation:none}}
+</style></head><body>
+<header><img src="logo.png" alt="UNITED FC"><b>UNITED FC</b><button class="chip" data-a="lang" id="lb" aria-label="Language"></button></header>
+<main id="main"><div class="sk"></div><div class="sk"></div></main><nav id="nav"></nav><div id="ov"></div>
+<script type="module">
+const F="https://www.gstatic.com/firebasejs/10.12.2/";
+let CFG,initializeApp,A,S;
+const fail=m=>{document.getElementById("main").innerHTML=`<div class="card"><h2>⚠️</h2><p>${m}</p></div>`};
+try{
+ if(location.protocol==="file:")throw new Error("file");
+ CFG=(await import("./firebase-config.js")).firebaseConfig;
+ ({initializeApp}=await import(F+"firebase-app.js"));A=await import(F+"firebase-auth.js");S=await import(F+"firebase-firestore.js");
+}catch(e){fail(e.message==="file"?"এই অ্যাপ ফাইল হিসেবে (file://) খোলা যায় না। লোকাল সার্ভার (<code>npx serve .</code>) বা Firebase Hosting থেকে চালান।<br><br>This app cannot run from file://. Use a local server (<code>npx serve .</code>) or Firebase Hosting.":"Firebase লাইব্রেরি বা firebase-config.js লোড হয়নি। ইন্টারনেট দেখুন এবং সব ফাইল একই ফোল্ডারে আছে কিনা দেখুন।<br><br>Could not load the Firebase libraries or firebase-config.js. Check your internet and that all files are in the same folder.");throw e}
+const {doc,collection,onSnapshot,updateDoc,setDoc,runTransaction,serverTimestamp,deleteField,addDoc}=S;
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// ---------- i18n: key|bn|en  (one central dictionary; every screen renders through t())
+const D={bn:{},en:{}};`home|হোম|Home
+squad|খেলোয়াড়|Squad
+matches|ম্যাচ|Matches
+profile|প্রোফাইল|Profile
+players|খেলোয়াড়|Players
+users|ব্যবহারকারী|Users
+login|লগইন|Log in
+register|নিবন্ধন করুন|Register
+logout|লগআউট|Log out
+email|ইমেইল|Email
+password|পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)|Password (min 6 characters)
+fullName|পূর্ণ নাম|Full name
+forgot|পাসওয়ার্ড ভুলে গেছেন?|Forgot password?
+sendReset|রিসেট লিংক পাঠান|Send reset link
+resetSent|পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে।|Password reset link sent to your email.
+back|ফিরে যান|Back
+pending|আপনার অ্যাকাউন্ট এখনও কোনো খেলোয়াড় প্রোফাইলের সাথে যুক্ত হয়নি। অ্যাডমিন যুক্ত করলে এখানে সব দেখতে পাবেন।|Your account is not linked to a player profile yet. Once an admin links it, everything will appear here.
+disabled|আপনার অ্যাকাউন্ট নিষ্ক্রিয় করা হয়েছে।|Your account has been deactivated.
+welcome|স্বাগতম|Welcome
+tagline|ইউনাইটেড এফসি – মিনি ফুটবল ক্লাব|UNITED FC – Mini Football Club
+activePlayers|সক্রিয় খেলোয়াড়|Active players
+unlinked|যুক্তহীন অ্যাকাউন্ট|Unlinked accounts
+nextMatch|পরবর্তী ম্যাচ|Next match
+lastResult|সর্বশেষ ফলাফল|Latest result
+noUpcoming|সামনে কোনো ম্যাচ নেই।|No upcoming matches.
+noResults|এখনো কোনো ফলাফল নেই।|No results yet.
+noMatches|কোনো ম্যাচ নেই।|No matches.
+noPlayers|কোনো খেলোয়াড় পাওয়া যায়নি।|No players found.
+search|খেলোয়াড় খুঁজুন|Search players
+all|সব|All
+Goalkeeper|গোলরক্ষক|Goalkeeper
+Defender|ডিফেন্ডার|Defender
+Midfielder|মিডফিল্ডার|Midfielder
+Striker|স্ট্রাইকার|Striker
+Winger|উইঙ্গার|Winger
+save|সংরক্ষণ করুন|Save
+cancel|বাতিল|Cancel
+edit|সম্পাদনা|Edit
+add|যোগ করুন|Add
+close|বন্ধ করুন|Close
+jersey|জার্সি নম্বর|Jersey number
+position|পজিশন|Position
+status|অবস্থা|Status
+active|সক্রিয়|Active
+inactive|নিষ্ক্রিয়|Inactive
+phone|ফোন|Phone
+bio|পরিচিতি|Bio
+photo|ছবি (JPG, PNG, WebP)|Photo (JPG, PNG, WebP)
+removePhoto|ছবি সরান|Remove photo
+goals|গোল|Goals
+matchesRec|রেকর্ডকৃত ম্যাচ|Recorded matches
+opp|প্রতিপক্ষ|Opponent
+date|তারিখ|Date
+time|সময়|Time
+venue|স্থান|Venue
+upcoming|আসন্ন|Upcoming
+final|সমাপ্ত|Final
+cancelled|বাতিলকৃত|Cancelled
+scoreUs|ইউনাইটেড এফসি গোল|UNITED FC goals
+scoreThem|প্রতিপক্ষের গোল|Opponent goals
+scorers|গোলদাতা (জার্সি নম্বর, কমা দিয়ে)|Scorers (jersey numbers, comma-separated)
+scorersTxt|গোলদাতা|Scorers
+addPlayer|খেলোয়াড় যোগ করুন|Add player
+addMatch|ম্যাচ যোগ করুন|Add match
+linkAcc|যুক্ত করুন|Link
+selPlayer|খেলোয়াড় বেছে নিন|Choose a player
+linked|যুক্ত|Linked
+notLinked|যুক্ত নয়|Not linked
+disable|নিষ্ক্রিয় করুন|Deactivate
+enable|সক্রিয় করুন|Activate
+settings|সেটিংস|Settings
+theme|থিম|Theme
+dark|ডার্ক|Dark
+light|লাইট|Light
+language|ভাষা|Language
+saved|সংরক্ষিত হয়েছে।|Saved.
+err|কিছু ভুল হয়েছে। আবার চেষ্টা করুন।|Something went wrong. Please try again.
+req|প্রয়োজনীয় ঘরগুলো পূরণ করুন।|Please fill in the required fields.
+badNo|জার্সি নম্বর ০–৯৯ এর মধ্যে হতে হবে।|Jersey number must be 0–99.
+dup|এই জার্সি নম্বর অন্য সক্রিয় খেলোয়াড় ব্যবহার করছেন।|This jersey number is used by another active player.
+dupLink|এই অ্যাকাউন্ট বা খেলোয়াড় ইতিমধ্যে যুক্ত।|This account or player is already linked.
+badImg|ছবিটি সমর্থিত নয় বা নষ্ট। JPG, PNG বা WebP ব্যবহার করুন।|The image is unsupported or corrupted. Use JPG, PNG or WebP.
+bigImg|ছবিটি ছোট করার পরও অনেক বড়। ছোট ছবি বেছে নিন।|The image is still too large after compression. Choose a smaller one.
+badLogin|ইমেইল বা পাসওয়ার্ড ভুল।|Wrong email or password.
+inUse|এই ইমেইল ইতিমধ্যে ব্যবহৃত।|This email is already registered.
+weak|পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।|Password must be at least 6 characters.
+loading|লোড হচ্ছে…|Loading…
+noCfg|Firebase সেটআপ করা হয়নি|Firebase is not set up
+noCfgTxt|firebase-config.js ফাইলে আপনার Firebase কনফিগ বসান, তারপর পেজ রিফ্রেশ করুন। README দেখুন।|Paste your Firebase config into firebase-config.js, then reload. See the README.
+stuck|অনেকক্ষণ লোড হলে Firestore Rules প্রকাশ করা হয়েছে কিনা দেখুন, অথবা লগআউট করে আবার চেষ্টা করুন।|If this keeps loading, check that the Firestore rules are published, or log out and try again.
+accName|আপনার নাম|Your name`.split("\n").forEach(l=>{const[k,b,e]=l.split("|");D.bn[k]=b;D.en[k]=e});
+let lang=localStorage.getItem("ufcLang")||"bn",theme=localStorage.getItem("ufcTheme")||"dark";const t=k=>D[lang][k]??k;
+// ---------- Firebase
+const ok=CFG&&CFG.apiKey&&!CFG.apiKey.startsWith("YOUR");let db,auth;if(ok){const app=initializeApp(CFG);db=S.getFirestore(app);auth=A.getAuth(app)}
+let AU=null,ME=null,DB={players:[],matches:[],users:[]},V="home",AV="login",q="",fp="all",busy=false,subs=[];
+const isAdmin=()=>ME?.role==="admin",fd=d=>d?new Date(d+"T00:00").toLocaleDateString(lang==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
+const POS=["Goalkeeper","Defender","Midfielder","Striker","Winger"],IMG=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+function toast(m,e){const d=document.createElement("div");d.className="toast"+(e?" e":"");d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+const modal=h=>$("#ov").innerHTML=h?`<div class="ov" data-a="x"><div class="md" role="dialog" aria-modal="true">${h}</div></div>`:"";
+const av=p=>`<div class="av">${IMG.test(p.imageData||"")?`<img loading="lazy" alt="" src="${p.imageData}" onerror="this.remove()">`:esc((p.name||"?").split(" ").map(w=>w[0]).join("").slice(0,2))}</div>`;
+const goals=id=>DB.matches.filter(m=>m.status==="final").reduce((a,m)=>a+(m.scorers||[]).filter(x=>x===id).length,0);
+// ---------- Base64 image pipeline: validate magic bytes, decode, resize, compress, encode, size-check
+async function imgToData(f,kb){
+ if(f.size>8e6)throw new Error("bigImg");
+ const h=new Uint8Array(await f.slice(0,12).arrayBuffer()),s=String.fromCharCode(...h);
+ if(!((h[0]===255&&h[1]===216&&h[2]===255)||s.startsWith("\x89PNG")||(s.startsWith("RIFF")&&s.slice(8,12)==="WEBP")))throw new Error("badImg");
+ let bm;try{bm=await createImageBitmap(f)}catch{throw new Error("badImg")}
+ for(let d=640;d>=160;d=Math.round(d*.8)){const r=Math.min(1,d/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(bm.width*r));c.height=Math.max(1,Math.round(bm.height*r));
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
+  for(const qy of[.85,.7,.55,.4]){const u=c.toDataURL("image/jpeg",qy);if(IMG.test(u)&&(u.length-23)*.75<=kb*1024)return{data:u,type:"image/jpeg"}}}
+ throw new Error("bigImg")}
+// ---------- data
+function stop(){subs.forEach(u=>u());subs=[]}
+function listen(){stop();const e=()=>toast(t("err"),1),ls=(c,k)=>onSnapshot(S.collection(db,c),s=>{DB[k]=s.docs.map(d=>({id:d.id,...d.data()}));render()},e);
+ subs=[ls("players","players"),ls("matches","matches")];if(isAdmin())subs.push(ls("users","users"))}
+let unU=null;
+if(ok)A.onAuthStateChanged(auth,u=>{AU=u;ME=null;stop();unU&&unU();unU=null;DB={players:[],matches:[],users:[]};if(!u)return render();
+ unU=onSnapshot(doc(db,"users",u.uid),s=>{const had=ME&&ME.role;ME=s.exists()?{id:s.id,...s.data()}:null;if(ME&&(had!==ME.role||!subs.length))listen();if(ME?.lang&&!localStorage.getItem("ufcLang")){lang=ME.lang}render()},()=>toast(t("err"),1));render()});
+async function run(fn,okMsg=true){if(busy)return;busy=true;try{await fn();okMsg&&toast(t("saved"))}catch(e){toast(D[lang][e.message]||D[lang][{"auth/invalid-credential":"badLogin","auth/invalid-email":"badLogin","auth/email-already-in-use":"inUse","auth/weak-password":"weak"}[e.code]]||t("err"),1);console.error(e)}finally{busy=false}}
+const v=id=>($("#"+id)?.value||"").trim();
+// ---------- views
+const IC={home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',squad:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4a3.5 3.5 0 010 7M19 20c0-3-1-5-3-6"/>',matches:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',users:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>'};
+const NAVP=["home","squad","matches","profile"],NAVA=["home","players","matches","users","profile"];
+const mcard=(m,adm,hl)=>`<div class="card ${hl?"up-m":""}"><div class="row sp"><b>${t("opp")}: ${esc(m.opponent)}</b><span class="tag ${m.status==="upcoming"?"up":""}">${t(m.status)}</span></div><div class="mut">${fd(m.date)} · ${esc(m.time||"")} · ${esc(m.venue||"")}</div>${m.status==="final"?`<div class="sc">UFC ${m.us} – ${m.them}</div><div class="mut">${t("scorersTxt")}: ${(m.scorers||[]).map(id=>esc(DB.players.find(p=>p.id===id)?.name||"—")).join(", ")||"—"}</div>`:""}${adm?`<button class="btn g" data-a="medit" data-v="${m.id}">${t("edit")}</button>`:""}</div>`;
+const byDate=(a,b)=>(a.date+a.time)>(b.date+b.time)?1:-1;
+const VW={
+home(){const ap=DB.players.filter(p=>p.active).length,up=DB.matches.filter(m=>m.status==="upcoming").sort(byDate)[0],lr=DB.matches.filter(m=>m.status==="final").sort(byDate).pop(),mp=DB.players.find(p=>p.id===ME.playerId);
+ return`<div class="card row"><img src="logo.png" width="72" height="72" alt="" style="border-radius:12px"><div><h2 style="margin:0">${t("welcome")}, ${esc(mp?.name||ME.name)}</h2><div class="mut">${t("tagline")}</div></div></div>
+<div class="grid"><div class="card"><div class="num">${ap}</div><div class="mut">${t("activePlayers")}</div></div>${isAdmin()?`<div class="card"><div class="num">${DB.users.filter(u=>!u.playerId&&u.role!=="admin").length}</div><div class="mut">${t("unlinked")}</div></div>`:""}</div>
+<h2>${t("nextMatch")}</h2>${up?mcard(up,0,1):`<div class="card mut">${t("noUpcoming")}</div>`}<h2>${t("lastResult")}</h2>${lr?mcard(lr):`<div class="card mut">${t("noResults")}</div>`}`},
+squad(){const l=DB.players.filter(p=>p.active&&(fp==="all"||p.position===fp)&&p.name.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a.no-b.no);
+ return`<h2>${t("squad")}</h2><input id="q" placeholder="${t("search")}" value="${esc(q)}" aria-label="${t("search")}"><div class="chips">${["all",...POS].map(x=>`<button class="chip ${fp===x?"on":""}" data-a="fp" data-v="${x}">${t(x)}</button>`).join("")}</div><div class="grid">${l.map(pc).join("")||`<div class="mut">${t("noPlayers")}</div>`}</div>`},
+players(){const l=DB.players.filter(p=>(fp==="all"||p.position===fp)&&p.name.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a.no-b.no);
+ return`<div class="row sp"><h2>${t("players")}</h2><button class="btn" data-a="padd">${t("addPlayer")}</button></div><input id="q" placeholder="${t("search")}" value="${esc(q)}"><div class="chips">${["all",...POS].map(x=>`<button class="chip ${fp===x?"on":""}" data-a="fp" data-v="${x}">${t(x)}</button>`).join("")}</div>${l.map(p=>`<div class="card row">${av(p)}<div style="flex:1;min-width:120px"><b>${esc(p.name)}</b><div class="mut">#${p.no} · ${t(p.position)} · ${t(p.active?"active":"inactive")} · ${t(p.uid?"linked":"notLinked")}</div></div><button class="btn g" data-a="pedit" data-v="${p.id}">${t("edit")}</button></div>`).join("")||`<div class="mut">${t("noPlayers")}</div>`}`},
+matches(){const l=[...DB.matches].sort(byDate).reverse();return`<div class="row sp"><h2>${t("matches")}</h2>${isAdmin()?`<button class="btn" data-a="madd">${t("addMatch")}</button>`:""}</div>${l.map(m=>mcard(m,isAdmin())).join("")||`<div class="card mut">${t("noMatches")}</div>`}`},
+users(){const free=DB.players.filter(p=>!p.uid);return`<h2>${t("users")}</h2>${DB.users.map(u=>`<div class="card"><b>${esc(u.name)}</b> <span class="tag">${esc(u.role)}</span> <span class="tag ${u.status==="disabled"?"":"on"}">${t(u.status==="disabled"?"inactive":u.playerId?"linked":"notLinked")}</span><div class="mut">${esc(u.email)}</div>${u.role==="admin"?"":`<div class="row">${u.playerId?`<span class="mut">→ ${esc(DB.players.find(p=>p.id===u.playerId)?.name||"")}</span>`:`<select id="ls-${u.id}" style="flex:1;min-width:140px"><option value="">${t("selPlayer")}</option>${free.map(p=>`<option value="${p.id}">#${p.no} ${esc(p.name)}</option>`).join("")}</select><button class="btn" data-a="link" data-v="${u.id}">${t("linkAcc")}</button>`}<button class="btn g" data-a="tog" data-v="${u.id}">${t(u.status==="disabled"?"enable":"disable")}</button></div>`}</div>`).join("")}`},
+profile(){const mp=DB.players.find(p=>p.id===ME.playerId),done=DB.matches.filter(m=>m.status==="final").length,ch=(k,a,fn)=>`<div class="chips">${a.map(([x,l])=>`<button class="chip ${k===x?"on":""}" data-a="${fn}" data-v="${x}">${l}</button>`).join("")}</div>`;
+ return`${mp?`<div class="card row">${av(mp)}<div><h2 style="margin:0">${esc(mp.name)}</h2><div class="mut">#${mp.no} · ${t(mp.position)}</div></div></div><div class="grid"><div class="card"><div class="num">${goals(mp.id)}</div><div class="mut">${t("goals")}</div></div><div class="card"><div class="num">${done}</div><div class="mut">${t("matchesRec")}</div></div></div>`:""}
+<h2>${t("settings")}</h2><div class="card"><label for="nm">${t("accName")}</label><input id="nm" value="${esc(ME.name)}"><button class="btn" data-a="name">${t("save")}</button><p class="mut">${esc(ME.email)}</p><label>${t("language")}</label>${ch(lang,[["bn","বাংলা"],["en","English"]],"setlang")}<label>${t("theme")}</label>${ch(theme,[["dark",t("dark")],["light",t("light")]],"th")}<button class="btn r" data-a="out">${t("logout")}</button></div>`}};
+const pc=p=>`<div class="card pc" tabindex="0" data-a="pl" data-v="${p.id}">${av(p)}<b>${esc(p.name)}</b><div class="mut">#${p.no} · ${t(p.position)}</div></div>`;
+function authV(){const e=`<label for="a1">${t("email")}</label><input id="a1" type="email" autocomplete="email">`,p=`<label for="a2">${t("password")}</label><input id="a2" type="password" autocomplete="current-password">`;
+ return`<div class="card"><h2 style="margin-top:0">${t(AV==="forgot"?"forgot":AV)}</h2>${AV==="register"?`<label for="a3">${t("fullName")}</label><input id="a3">`:""}${e}${AV==="forgot"?"":p}<button class="btn" data-a="auth">${AV==="login"?t("login"):AV==="register"?t("register"):t("sendReset")}</button><div class="row" style="margin-top:10px">${AV!=="login"?`<button class="btn g" data-a="av" data-v="login">${t("login")}</button>`:`<button class="btn g" data-a="av" data-v="register">${t("register")}</button><button class="btn g" data-a="av" data-v="forgot">${t("forgot")}</button>`}</div></div>`}
+function pform(p){p=p||{};return`<h2 style="margin-top:0">${t(p.id?"edit":"addPlayer")}</h2><label for="f1">${t("fullName")} *</label><input id="f1" value="${esc(p.name)}"><label for="f2">${t("jersey")} *</label><input id="f2" type="number" min="0" max="99" value="${p.no??""}"><label for="f3">${t("position")} *</label><select id="f3">${POS.map(x=>`<option value="${x}" ${x===p.position?"selected":""}>${t(x)}</option>`).join("")}</select><label for="f4">${t("status")}</label><select id="f4"><option value="1">${t("active")}</option><option value="0" ${p.active===false?"selected":""}>${t("inactive")}</option></select><label for="f5">${t("email")}</label><input id="f5" type="email" value="${esc(p.email)}"><label for="f7">${t("phone")}</label><input id="f7" type="tel" value="${esc(p.phone)}"><label for="f8">${t("bio")}</label><textarea id="f8" rows="3">${esc(p.bio)}</textarea><label for="f6">${t("photo")}</label><input id="f6" type="file" accept="image/jpeg,image/png,image/webp">${p.imageData?`<label><input type="checkbox" id="f9" style="width:auto;min-height:0"> ${t("removePhoto")}</label>`:""}<div class="row"><button class="btn" data-a="psave" data-v="${p.id||""}">${t("save")}</button><button class="btn g" data-a="x2">${t("cancel")}</button></div>`}
+function render(){document.documentElement.dataset.theme=theme;document.documentElement.lang=lang;$("#lb").textContent=lang==="bn"?"EN":"বাং";const m=$("#main"),n=$("#nav");n.innerHTML="";
+ if(!ok){m.innerHTML=`<div class="card"><h2>${t("noCfg")}</h2><p>${t("noCfgTxt")}</p></div>`;return}
+ if(!AU){m.innerHTML=authV();return}
+ if(!ME){m.innerHTML=`<div class="sk"></div><div class="sk"></div><p class="mut">${t("stuck")}</p><button class="btn r" data-a="out">${t("logout")}</button>`;return}
+ if(ME.status==="disabled"){m.innerHTML=`<div class="card">${t("disabled")}</div><button class="btn r" data-a="out">${t("logout")}</button>`;return}
+ if(!isAdmin()&&!ME.playerId){m.innerHTML=`<div class="card">${t("pending")}</div><button class="btn r" data-a="out">${t("logout")}</button>`;return}
+ const tabs=isAdmin()?NAVA:NAVP;if(!tabs.includes(V))V="home";n.innerHTML=tabs.map(k=>`<button data-a="go" data-v="${k}" class="${V===k?"on":""}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${IC[k==="players"?"squad":k]}</svg>${t(k)}</button>`.replace("squad\"",k==="players"?"squad\"":"squad\"")).join("");
+ const f=document.activeElement?.id==="q";m.innerHTML=VW[V]();if(f){const i=$("#q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+// ---------- actions
+const act={x(vv,e){if(e.classList.contains("ov")&&event.target===e)modal()},x2(){modal()},go(vv){V=vv;q="";fp="all";render();scrollTo(0,0)},fp(vv){fp=vv;render()},lang(){act.setlang(lang==="bn"?"en":"bn")},
+ setlang(vv){lang=vv;localStorage.setItem("ufcLang",vv);render()},th(vv){theme=vv;localStorage.setItem("ufcTheme",vv);render()},av(vv){AV=vv;render()},out(){A.signOut(auth)},
+ auth(){run(async()=>{const em=v("a1"),pw=v("a2");if(!em||(AV!=="forgot"&&!pw))throw new Error("req");
+  if(AV==="login")await A.signInWithEmailAndPassword(auth,em,pw);
+  else if(AV==="register"){const nm=v("a3");if(!nm)throw new Error("req");const c=await A.createUserWithEmailAndPassword(auth,em,pw);await setDoc(doc(db,"users",c.user.uid),{email:em,name:nm,lang,role:"player",status:"pending",playerId:null,createdAt:serverTimestamp()})}
+  else{await A.sendPasswordResetEmail(auth,em);AV="login";toast(t("resetSent"));render()}},false)},
+ name(){run(async()=>{const n=v("nm");if(!n)throw new Error("req");await updateDoc(doc(db,"users",AU.uid),{name:n})})},
+ pl(id){const p=DB.players.find(x=>x.id===id);modal(`<div class="row">${av(p)}<div><h2 style="margin:0">${esc(p.name)}</h2><div class="mut">#${p.no} · ${t(p.position)}</div></div></div><p>${esc(p.bio)}</p><div class="card"><div class="num">${goals(p.id)}</div><div class="mut">${t("goals")}</div></div><button class="btn g" data-a="x2">${t("close")}</button>`)},
+ padd(){modal(pform())},pedit(id){modal(pform(DB.players.find(p=>p.id===id)))},
+ psave(id){run(async()=>{const name=v("f1"),no=+v("f2"),pos=v("f3"),ac=v("f4")==="1";if(!name||v("f2")==="")throw new Error("req");if(!(Number.isInteger(no)&&no>=0&&no<=99))throw new Error("badNo");
+  const f=$("#f6").files[0],img=f?await imgToData(f,150):null,ref=id?doc(db,"players",id):doc(S.collection(db,"players"));
+  await runTransaction(db,async tx=>{const old=id?(await tx.get(ref)).data():null,cr=doc(db,"jerseyClaims",String(no));
+   if(ac){const c=await tx.get(cr);if(c.exists()&&c.data().playerId!==ref.id)throw new Error("dup")}
+   if(old&&old.active&&(old.no!==no||!ac))tx.delete(doc(db,"jerseyClaims",String(old.no)));
+   if(ac)tx.set(cr,{playerId:ref.id});
+   const d={name,no,position:pos,active:ac,email:v("f5"),phone:v("f7"),bio:v("f8"),updatedAt:serverTimestamp()};
+   if(img)Object.assign(d,{imageData:img.data,imageType:img.type,imageName:f.name});else if($("#f9")?.checked)Object.assign(d,{imageData:deleteField(),imageType:deleteField(),imageName:deleteField()});
+   id?tx.update(ref,d):tx.set(ref,{...d,uid:null,createdAt:serverTimestamp()})});modal()})},
+ link(uid){run(async()=>{const pid=v("ls-"+uid);if(!pid)throw new Error("req");await runTransaction(db,async tx=>{const ur=doc(db,"users",uid),pr=doc(db,"players",pid),u=await tx.get(ur),p=await tx.get(pr);if(u.data().playerId||p.data().uid)throw new Error("dupLink");tx.update(ur,{playerId:pid,status:"linked"});tx.update(pr,{uid})})})},
+ tog(uid){const u=DB.users.find(x=>x.id===uid);run(()=>updateDoc(doc(db,"users",uid),{status:u.status==="disabled"?(u.playerId?"linked":"pending"):"disabled"}))},
+ madd(){modal(mform())},medit(id){modal(mform(DB.matches.find(m=>m.id===id)))},
+ msave(id){run(async()=>{const o=v("m1"),d=v("m2");if(!o||!d)throw new Error("req");const st=v("m5"),us=+v("m6")||0,th=+v("m7")||0,nos=v("m8").split(",").map(s=>s.trim()).filter(Boolean).map(Number),ids=nos.map(n=>DB.players.find(p=>p.no===n&&p.active)?.id);
+  if(ids.some(i=>!i)||ids.length>us)throw new Error("req");const data={opponent:o,date:d,time:v("m3"),venue:v("m4"),status:st,us,them:th,scorers:st==="final"?ids:[],updatedAt:serverTimestamp()};
+  if(id)await updateDoc(doc(db,"matches",id),data);else await addDoc(S.collection(db,"matches"),{...data,createdAt:serverTimestamp()});modal()})}};
+function mform(m){m=m||{};const fl=(i,l,x="",ty="text")=>`<label for="${i}">${l}</label><input id="${i}" type="${ty}" value="${esc(x)}">`;
+ return`<h2 style="margin-top:0">${t(m.id?"edit":"addMatch")}</h2>${fl("m1",t("opp")+" *",m.opponent)}${fl("m2",t("date")+" *",m.date,"date")}${fl("m3",t("time"),m.time,"time")}${fl("m4",t("venue"),m.venue)}<label for="m5">${t("status")}</label><select id="m5">${["upcoming","final","cancelled"].map(s=>`<option value="${s}" ${s===m.status?"selected":""}>${t(s)}</option>`).join("")}</select>${fl("m6",t("scoreUs"),m.us??0,"number")}${fl("m7",t("scoreThem"),m.them??0,"number")}${fl("m8",t("scorers"),(m.scorers||[]).map(id=>DB.players.find(p=>p.id===id)?.no).join(","))}<div class="row"><button class="btn" data-a="msave" data-v="${m.id||""}">${t("save")}</button><button class="btn g" data-a="x2">${t("cancel")}</button></div>`}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(el)act[el.dataset.a]?.(el.dataset.v,el)});
+document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset?.a==="pl")e.target.click()});
+render();
+</script></body></html>
