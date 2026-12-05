@@ -149,27 +149,75 @@ body{background:radial-gradient(ellipse at 50% -18%,#18365a 0%,transparent 43%),
 @media(max-width:390px){.music-toggle{width:37px;height:37px}.brand{gap:8px}.crest{width:39px;height:39px;flex-basis:39px}}
 @media(prefers-reduced-motion:reduce){.hero:before,.page:not(.hidden),.section{animation:none!important}}
 
-  .card,
-.match-card-pro,
-.stat,
-.player {
-  background:#080808 !important;
-  color:#ffffff !important;
-  border-color:#252525 !important;
+
+
+/* United FC — Matches section: slate surface + black typography */
+#matches .section{
+  background:#d9e0e8;
+  color:#111827;
+  border:1px solid #aeb9c6;
+  border-radius:22px;
+  margin:14px 12px 20px;
+  padding:22px 18px;
+  box-shadow:0 12px 28px #0002;
+}
+#matches .section-head h2,
+#matches .section-head .sub,
+#matches .match-group-title,
+#matches .match-card-pro,
+#matches .match-card-pro :not(img):not(svg):not(path),
+#matches .empty{
+  color:#111827 !important;
+}
+#matches .match-group-title{
+  margin:22px 0 12px;
+  font-weight:900;
+}
+#matches .match-group-title:after{
+  background:linear-gradient(90deg,#64748b,transparent);
+}
+#matches .match-card-pro{
+  background:#c4ced9 !important;
+  border:1px solid #8795a5 !important;
+  border-radius:18px;
+  box-shadow:0 8px 20px #17233422;
+}
+#matches .match-card-pro:hover{
+  background:#cbd4de !important;
+  border-color:#64748b !important;
+}
+#matches .match-card-pro .match-score{color:#080d16 !important;}
+#matches .match-card-pro .match-status,
+#matches .match-card-pro .match-status.played{
+  background:#aebbc9 !important;
+  color:#111827 !important;
+  border:1px solid #8998a8;
+}
+#matches .match-card-pro .match-scorers,
+#matches .match-card-pro .match-scorers b,
+#matches .match-card-pro .match-meta,
+#matches .match-card-pro .versus{
+  color:#202b38 !important;
+}
+#matches .match-card-pro .scorer-chip{
+  background:#aebbc9 !important;
+  color:#111827 !important;
+  border:1px solid #8998a8 !important;
+}
+#matches .match-card-pro .scorer-chip strong{color:#111827 !important;}
+#matches .match-card-pro .match-meta,
+#matches .match-card-pro .match-scorers{
+  border-color:#98a6b5 !important;
+}
+#matches .empty{
+  background:#c4ced9;
+  border:1px dashed #8795a5;
+}
+@media(max-width:760px){
+  #matches .section{margin:10px 8px 18px;padding:18px 12px;}
+  #matches .match-card-pro{padding:14px;}
 }
 
-.stat strong {
-  color:#ffffff !important;
-}
-
-.stat span {
-  color:#aaaaaa !important;
-  }
-
-  #matches .match-card-pro,
-#matches .match-card-pro * {
-  color: #ffffff !important;
-                   }
 </style>
 </head>
 <body>
